@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Rate Zones Calculator | EnduranceCalc</title>
+    <meta name="description" content="Calculate your personalized heart rate training zones using the Karvonen formula to optimize your aerobic workouts and endurance training.">
+    <link rel="canonical" href="https://endurancecalc.com/heart-rate-zones-calculator.html">
+    
+    <meta property="og:title" content="Heart Rate Zones Calculator | EnduranceCalc">
+    <meta property="og:description" content="Calculate your personalized heart rate training zones using the Karvonen formula.">
+    <meta property="og:url" content="https://endurancecalc.com/heart-rate-zones-calculator.html">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .zone-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .zone-1 { border-left-color: #64748b; }
+        .zone-2 { border-left-color: #3b82f6; }
+        .zone-3 { border-left-color: #10b981; }
+        .zone-4 { border-left-color: #f59e0b; }
+        .zone-5 { border-left-color: #ef4444; }
+        
+        .zone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .zone-name { font-weight: 700; font-size: 1.1rem; }
+        .zone-bpm { font-weight: 800; color: var(--text-color); font-size: 1.25rem; }
+        .zone-desc { color: var(--text-muted); font-size: 0.95rem; }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Heart Rate Zones Calculator",
+      "url": "https://endurancecalc.com/heart-rate-zones-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "description": "Calculate heart rate training zones using the Karvonen formula based on age, resting heart rate, and maximum heart rate."
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                EnduranceCalc
+            </a>
+            
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="race-time-predictor.html">Race Predictor</a></li>
+                    <li><a href="pace-calculator.html">Pace</a></li>
+                    <li><a href="heart-rate-zones-calculator.html">HR Zones</a></li>
+                    <li><a href="hydration-calculator.html">Hydration</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container page-header">
+            <h1 class="page-title">Heart Rate Zones Calculator</h1>
+            <p class="page-subtitle">Determine your personalized training zones using the Karvonen formula to optimize your aerobic development and recovery.</p>
+        </section>
+
+        <section class="container">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <form id="hr-form" class="calculator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age</label>
+                            <input type="number" id="age" class="form-control" min="10" max="100" required placeholder="e.g. 30">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="resting-hr">Resting Heart Rate (bpm)</label>
+                            <input type="number" id="resting-hr" class="form-control" min="30" max="120" required placeholder="e.g. 50">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="max-hr">Max Heart Rate (Optional, bpm)</label>
+                        <input type="number" id="max-hr" class="form-control" min="100" max="220" placeholder="Leave blank to use age estimate">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">If left blank, we will estimate your max HR using the standard 220-age formula.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Calculate Zones</button>
+                </form>
+
+                <div id="result-container" style="display: none; margin-top: 2rem;">
+                    <h3 class="mb-3 text-center">Your Training Zones</h3>
+                    <p class="text-center text-muted mb-4" id="hr-stats-summary" style="font-size: 0.9rem;"></p>
+                    
+                    <div id="zones-list">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Understanding Heart Rate Training</h2>
+            <p>Training by heart rate allows you to measure the actual physiological stress your body is experiencing, rather than relying strictly on pace. A 9:00 min/mi pace might be an easy aerobic effort on a cool, flat day, but on a hot, hilly day, that same pace might push you into an anaerobic zone.</p>
+            <p>By using heart rate zones, you ensure you are training the correct energy system for the desired adaptation.</p>
+
+            <h3>The Karvonen Formula</h3>
+            <p>We use the <strong>Karvonen Formula</strong> to calculate your zones, as it factors in your resting heart rate to establish your Heart Rate Reserve (HRR). The formula is:</p>
+            <p class="text-center"><code>Target HR = [(Max HR − Resting HR) × %Intensity] + Resting HR</code></p>
+            <p>This is widely considered more accurate than simply taking a percentage of your maximum heart rate, because it accounts for your baseline fitness level (reflected by your resting heart rate).</p>
+
+            <h3>Zone Breakdown</h3>
+            <ul>
+                <li><strong>Zone 1 (50-60% HRR):</strong> Very light effort. Used for warm-ups, cool-downs, and active recovery.</li>
+                <li><strong>Zone 2 (60-70% HRR):</strong> Easy aerobic effort. The foundation of endurance training. You should be able to hold a conversation easily. Builds mitochondrial density and fat oxidation.</li>
+                <li><strong>Zone 3 (70-80% HRR):</strong> Moderate effort / "Junk miles" zone. Often too hard for an easy day, but too easy to elicit specific threshold adaptations. Useful for specific marathon-pace work.</li>
+                <li><strong>Zone 4 (80-90% HRR):</strong> Lactate Threshold. Hard effort. You can only speak in short phrases. Improves your body's ability to clear lactic acid.</li>
+                <li><strong>Zone 5 (90-100% HRR):</strong> VO2 Max. Maximum effort. Sustainable only for very short intervals. Improves maximum oxygen uptake.</li>
+            </ul>
+
+            <div class="ad-slot mt-5" style="border-color: var(--accent-light); background-color: transparent;">
+                <p style="margin: 0; color: var(--text-muted);"><strong>Disclaimer:</strong> This tool is for informational and educational purposes only and does not constitute medical advice. Consult a physician before beginning any strenuous exercise program.</p>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Is the 220-age formula accurate?</h3>
+                    <p>The 220 minus age formula is a population average. While it works for many, an individual's true maximum heart rate can vary by 10-15 beats per minute from this estimate. For the most accurate training zones, it is highly recommended to establish your true Max HR through a field test or a lab test, and input that specific number.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How do I find my resting heart rate?</h3>
+                    <p>The best way to measure your resting heart rate is to check it immediately upon waking up in the morning, before sitting up or getting out of bed. Many modern smartwatches do a good job of tracking this automatically overnight.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why is my Zone 2 so slow?</h3>
+                    <p>When runners first start training strictly by heart rate, they often find they have to slow down dramatically—sometimes even walking—to stay in Zone 2. This is normal! It indicates an underdeveloped aerobic base. With consistent Zone 2 training over several months, your pace at that heart rate will naturally improve.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="race-time-predictor.html">Race Time Predictor</a></li>
+                        <li><a href="pace-calculator.html">Pace Calculator</a></li>
+                        <li><a href="heart-rate-zones-calculator.html">Heart Rate Zones</a></li>
+                        <li><a href="hydration-calculator.html">Hydration Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>EnduranceCalc</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnduranceCalc. For educational and informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('hr-form');
+
+            const zonesDef = [
+                { id: 5, name: 'Zone 5: VO2 Max', min: 0.90, max: 1.00, desc: 'Maximum effort. Improves speed and maximal oxygen uptake.', class: 'zone-5' },
+                { id: 4, name: 'Zone 4: Threshold', min: 0.80, max: 0.89, desc: 'Hard effort. Improves anaerobic capacity and lactate threshold.', class: 'zone-4' },
+                { id: 3, name: 'Zone 3: Tempo', min: 0.70, max: 0.79, desc: 'Moderate effort. Enhances aerobic capacity. Often marathon pace.', class: 'zone-3' },
+                { id: 2, name: 'Zone 2: Easy Aerobic', min: 0.60, max: 0.69, desc: 'Comfortable effort. Builds endurance and fat burning efficiency. Where 80% of training should be.', class: 'zone-2' },
+                { id: 1, name: 'Zone 1: Recovery', min: 0.50, max: 0.59, desc: 'Very light effort. Used for warm-ups and active recovery.', class: 'zone-1' }
+            ];
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const age = parseInt(document.getElementById('age').value);
+                const restingHr = parseInt(document.getElementById('resting-hr').value);
+                let maxHr = parseInt(document.getElementById('max-hr').value);
+
+                if (!age || !restingHr) return alert('Please enter age and resting HR');
+
+                let isEstimatedMax = false;
+                if (!maxHr) {
+                    maxHr = 220 - age;
+                    isEstimatedMax = true;
+                }
+
+                if (restingHr >= maxHr) return alert('Resting HR cannot be greater than or equal to Max HR');
+
+                const hrr = maxHr - restingHr;
+                
+                // Update summary
+                document.getElementById('hr-stats-summary').innerHTML = `
+                    Max HR: <strong>${maxHr} bpm</strong> ${isEstimatedMax ? '(Estimated)' : ''} &bull; 
+                    Resting HR: <strong>${restingHr} bpm</strong> &bull; 
+                    Heart Rate Reserve: <strong>${hrr} bpm</strong>
+                `;
+
+                const zonesList = document.getElementById('zones-list');
+                zonesList.innerHTML = '';
+
+                zonesDef.forEach(z => {
+                    const minBpm = Math.round((hrr * z.min) + restingHr);
+                    const maxBpm = Math.round((hrr * z.max) + restingHr);
+                    
+                    const card = document.createElement('div');
+                    card.className = `zone-card ${z.class}`;
+                    card.innerHTML = `
+                        <div class="zone-header">
+                            <span class="zone-name">${z.name}</span>
+                            <span class="zone-bpm">${minBpm} - ${maxBpm} bpm</span>
+                        </div>
+                        <div class="zone-desc">${z.desc}</div>
+                    `;
+                    zonesList.appendChild(card);
+                });
+
+                const resultContainer = document.getElementById('result-container');
+                resultContainer.style.display = 'block';
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>

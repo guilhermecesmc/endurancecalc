@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pace Calculator | EnduranceCalc</title>
+    <meta name="description" content="Calculate your running pace, target distance, or total time. A fast, free pace calculator for runners to plan workouts and races.">
+    <link rel="canonical" href="https://endurancecalc.com/pace-calculator.html">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Running Pace Calculator | EnduranceCalc">
+    <meta property="og:description" content="Calculate your running pace, target distance, or total time.">
+    <meta property="og:url" content="https://endurancecalc.com/pace-calculator.html">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pace Calculator",
+      "url": "https://endurancecalc.com/pace-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "description": "Calculate running pace, finish time, or distance using two known variables."
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                EnduranceCalc
+            </a>
+            
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="race-time-predictor.html">Race Predictor</a></li>
+                    <li><a href="pace-calculator.html">Pace</a></li>
+                    <li><a href="heart-rate-zones-calculator.html">HR Zones</a></li>
+                    <li><a href="hydration-calculator.html">Hydration</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container page-header">
+            <h1 class="page-title">Pace Calculator</h1>
+            <p class="page-subtitle">Determine your running pace, target distance, or total time by entering any two variables.</p>
+        </section>
+
+        <section class="container">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <!-- Tab Navigation (custom implementation) -->
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; overflow-x: auto;">
+                    <button class="btn btn-primary" id="btn-calc-pace" onclick="switchTab('pace')">Calculate Pace</button>
+                    <button class="btn btn-secondary" id="btn-calc-time" onclick="switchTab('time')">Calculate Time</button>
+                    <button class="btn btn-secondary" id="btn-calc-dist" onclick="switchTab('dist')">Calculate Distance</button>
+                </div>
+
+                <form id="calc-form" class="calculator-form">
+                    <!-- Dynamic Inputs injected by JS -->
+                    <div id="dynamic-inputs"></div>
+                    <button type="submit" class="btn btn-primary btn-block mt-4">Calculate</button>
+                </form>
+
+                <div id="result-container" class="calculator-result">
+                    <div id="main-result-label" class="result-label">Result</div>
+                    <div id="main-result-value" class="result-value">--</div>
+                    
+                    <div class="result-grid" id="secondary-results" style="display:none;">
+                        <div class="result-box">
+                            <div id="sec-res-1-val" class="result-box-value">--</div>
+                            <div id="sec-res-1-lbl" class="result-box-label">--</div>
+                        </div>
+                        <div class="result-box">
+                            <div id="sec-res-2-val" class="result-box-value">--</div>
+                            <div id="sec-res-2-lbl" class="result-box-label">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>How to Use the Pace Calculator</h2>
+            <p>A pace calculator is the most fundamental tool for any runner. It solves the basic equation of endurance sports: <strong>Speed = Distance / Time</strong>.</p>
+            <p>Because you can rearrange this formula, you can find any missing variable if you know the other two:</p>
+            <ul>
+                <li><strong>Calculate Pace:</strong> Enter your distance and total time to find out your average pace per mile or kilometer. Useful after finishing a run or when reviewing a race.</li>
+                <li><strong>Calculate Time:</strong> Enter your target distance and target pace to find out your total finish time. Perfect for race planning and setting target finishing goals.</li>
+                <li><strong>Calculate Distance:</strong> Enter your total time running and your average pace to see how far you ran.</li>
+            </ul>
+
+            <h3>Common Use Cases</h3>
+            <p><strong>Race Planning:</strong> If you want to break 2 hours in the half marathon, use the "Calculate Pace" mode. Enter 13.1 miles and 2:00:00. The calculator will show you need to hold exactly 9:09 per mile.</p>
+            <p><strong>Training Pacing:</strong> If your training plan calls for a 45-minute tempo run at an 8:00 min/mi pace, use "Calculate Distance" to find out that you will cover 5.62 miles. You can then map out a route of that length.</p>
+            <p><strong>Speed Conversions:</strong> When calculating pace, we also provide your average speed in miles per hour (mph) and kilometers per hour (km/h). This is incredibly useful if you are moving your workout indoors to a treadmill that only accepts mph inputs.</p>
+            
+            <p class="mt-4"><a href="heart-rate-zones-calculator.html">Need to keep your easy pace strictly aerobic? Check our Heart Rate Zones Calculator &rarr;</a></p>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>What is the difference between pace and speed?</h3>
+                    <p>In running, <strong>pace</strong> is measured as time per unit of distance (e.g., 8 minutes per mile). <strong>Speed</strong> is measured as distance per unit of time (e.g., 7.5 miles per hour). Runners almost exclusively use pace, while treadmills and cyclists often use speed.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How do I convert min/mile to min/km?</h3>
+                    <p>To convert a pace from minutes per mile to minutes per kilometer, divide the time by 1.609. Our calculator does this automatically for you in the results section.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why should I care about pacing?</h3>
+                    <p>Even pacing is the secret to successful long-distance racing. Going out too fast in the first half of a race causes premature glycogen depletion and lactate accumulation, leading to a dramatic slowdown in the second half. Using a pace calculator helps you establish a realistic, sustainable target pace before you reach the starting line.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="race-time-predictor.html">Race Time Predictor</a></li>
+                        <li><a href="pace-calculator.html">Pace Calculator</a></li>
+                        <li><a href="heart-rate-zones-calculator.html">Heart Rate Zones</a></li>
+                        <li><a href="hydration-calculator.html">Hydration Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>EnduranceCalc</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnduranceCalc. For educational and informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+    <script>
+        let currentMode = 'pace'; // pace, time, dist
+
+        const distHtml = `
+            <div class="form-group">
+                <label class="form-label" for="dist-val">Distance</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="number" id="dist-val" class="form-control" step="0.01" min="0" required placeholder="e.g. 5">
+                    <select id="dist-unit" class="form-control" style="width: 120px;">
+                        <option value="km">Kilometers</option>
+                        <option value="mi" selected>Miles</option>
+                        <option value="m">Meters</option>
+                        <option value="marathon">Marathon</option>
+                        <option value="half">Half Marathon</option>
+                    </select>
+                </div>
+            </div>
+        `;
+
+        const timeHtml = `
+            <div class="form-group">
+                <label class="form-label">Time</label>
+                <div class="form-row">
+                    <div class="form-group mb-0">
+                        <input type="number" id="time-hrs" class="form-control" placeholder="Hrs" min="0" value="0">
+                    </div>
+                    <div class="form-group mb-0">
+                        <input type="number" id="time-mins" class="form-control" placeholder="Mins" min="0" max="59" value="30" required>
+                    </div>
+                    <div class="form-group mb-0">
+                        <input type="number" id="time-secs" class="form-control" placeholder="Secs" min="0" max="59" value="0" required>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const paceHtml = `
+            <div class="form-group">
+                <label class="form-label">Pace</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="number" id="pace-mins" class="form-control" placeholder="Min" min="0" max="59" value="8" required>
+                    <span>:</span>
+                    <input type="number" id="pace-secs" class="form-control" placeholder="Sec" min="0" max="59" value="30" required>
+                    <select id="pace-unit" class="form-control" style="width: 120px;">
+                        <option value="mi" selected>per Mile</option>
+                        <option value="km">per Km</option>
+                    </select>
+                </div>
+            </div>
+        `;
+
+        function switchTab(mode) {
+            currentMode = mode;
+            
+            // Update buttons
+            document.getElementById('btn-calc-pace').className = mode === 'pace' ? 'btn btn-primary' : 'btn btn-secondary';
+            document.getElementById('btn-calc-time').className = mode === 'time' ? 'btn btn-primary' : 'btn btn-secondary';
+            document.getElementById('btn-calc-dist').className = mode === 'dist' ? 'btn btn-primary' : 'btn btn-secondary';
+
+            // Render inputs
+            const container = document.getElementById('dynamic-inputs');
+            if (mode === 'pace') {
+                container.innerHTML = timeHtml + distHtml;
+            } else if (mode === 'time') {
+                container.innerHTML = distHtml + paceHtml;
+            } else if (mode === 'dist') {
+                container.innerHTML = timeHtml + paceHtml;
+            }
+
+            // Hide results
+            document.getElementById('result-container').classList.remove('active');
+
+            // Add event listeners for preset distances
+            const distUnit = document.getElementById('dist-unit');
+            const distVal = document.getElementById('dist-val');
+            if (distUnit && distVal) {
+                distUnit.addEventListener('change', (e) => {
+                    if (e.target.value === 'marathon') {
+                        distVal.value = 26.2188;
+                        distVal.disabled = true;
+                    } else if (e.target.value === 'half') {
+                        distVal.value = 13.1094;
+                        distVal.disabled = true;
+                    } else {
+                        distVal.disabled = false;
+                    }
+                });
+            }
+        }
+
+        function getDistanceInKm() {
+            const val = parseFloat(document.getElementById('dist-val').value);
+            const unit = document.getElementById('dist-unit').value;
+            if (unit === 'km') return val;
+            if (unit === 'mi' || unit === 'marathon' || unit === 'half') return val * 1.60934;
+            if (unit === 'm') return val / 1000;
+            return 0;
+        }
+
+        function getTimeInSeconds() {
+            const hrs = parseInt(document.getElementById('time-hrs').value) || 0;
+            const mins = parseInt(document.getElementById('time-mins').value) || 0;
+            const secs = parseInt(document.getElementById('time-secs').value) || 0;
+            return (hrs * 3600) + (mins * 60) + secs;
+        }
+
+        function getPaceInSecondsPerKm() {
+            const mins = parseInt(document.getElementById('pace-mins').value) || 0;
+            const secs = parseInt(document.getElementById('pace-secs').value) || 0;
+            const unit = document.getElementById('pace-unit').value;
+            const totalSecs = (mins * 60) + secs;
+            
+            if (unit === 'km') return totalSecs;
+            if (unit === 'mi') return totalSecs / 1.60934;
+            return 0;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('pace');
+
+            document.getElementById('calc-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const resultContainer = document.getElementById('result-container');
+                const mainLabel = document.getElementById('main-result-label');
+                const mainValue = document.getElementById('main-result-value');
+                const secResults = document.getElementById('secondary-results');
+                
+                const sec1Val = document.getElementById('sec-res-1-val');
+                const sec1Lbl = document.getElementById('sec-res-1-lbl');
+                const sec2Val = document.getElementById('sec-res-2-val');
+                const sec2Lbl = document.getElementById('sec-res-2-lbl');
+
+                if (currentMode === 'pace') {
+                    const dKm = getDistanceInKm();
+                    const tSec = getTimeInSeconds();
+                    if (dKm <= 0 || tSec <= 0) return alert('Invalid inputs');
+
+                    const paceKm = tSec / dKm;
+                    const paceMi = tSec / (dKm / 1.60934);
+                    
+                    const speedKmh = (dKm / (tSec / 3600)).toFixed(2);
+                    const speedMph = ((dKm / 1.60934) / (tSec / 3600)).toFixed(2);
+
+                    mainLabel.textContent = 'Average Pace';
+                    mainValue.textContent = formatTime(paceMi) + ' /mi';
+                    
+                    secResults.style.display = 'grid';
+                    sec1Lbl.textContent = 'Pace per Km';
+                    sec1Val.textContent = formatTime(paceKm);
+                    
+                    sec2Lbl.textContent = 'Speed (mph / km/h)';
+                    sec2Val.textContent = speedMph + ' / ' + speedKmh;
+
+                } else if (currentMode === 'time') {
+                    const dKm = getDistanceInKm();
+                    const paceSecKm = getPaceInSecondsPerKm();
+                    if (dKm <= 0 || paceSecKm <= 0) return alert('Invalid inputs');
+
+                    const totalSecs = dKm * paceSecKm;
+
+                    mainLabel.textContent = 'Finish Time';
+                    mainValue.textContent = formatTime(totalSecs);
+                    secResults.style.display = 'none';
+
+                } else if (currentMode === 'dist') {
+                    const tSec = getTimeInSeconds();
+                    const paceSecKm = getPaceInSecondsPerKm();
+                    if (tSec <= 0 || paceSecKm <= 0) return alert('Invalid inputs');
+
+                    const dKm = tSec / paceSecKm;
+                    const dMi = dKm / 1.60934;
+
+                    mainLabel.textContent = 'Total Distance';
+                    mainValue.textContent = dMi.toFixed(2) + ' Miles';
+                    
+                    secResults.style.display = 'grid';
+                    sec1Lbl.textContent = 'Kilometers';
+                    sec1Val.textContent = dKm.toFixed(2) + ' km';
+                    
+                    sec2Lbl.textContent = 'Meters';
+                    sec2Val.textContent = (dKm * 1000).toFixed(0) + ' m';
+                }
+
+                resultContainer.classList.add('active');
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>

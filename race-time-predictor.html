@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Time Predictor | EnduranceCalc</title>
+    <meta name="description" content="Accurately predict your race finish time for a 5K, 10K, Half Marathon, or Marathon using your recent race results. Based on the Riegel formula.">
+    <link rel="canonical" href="https://endurancecalc.com/race-time-predictor.html">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Race Time Predictor | EnduranceCalc">
+    <meta property="og:description" content="Accurately predict your race finish time for any distance using your recent race results.">
+    <meta property="og:url" content="https://endurancecalc.com/race-time-predictor.html">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Race Time Predictor",
+      "url": "https://endurancecalc.com/race-time-predictor.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "description": "Calculate and predict running race finish times for various distances based on a recent race performance."
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                EnduranceCalc
+            </a>
+            
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="race-time-predictor.html">Race Predictor</a></li>
+                    <li><a href="pace-calculator.html">Pace</a></li>
+                    <li><a href="heart-rate-zones-calculator.html">HR Zones</a></li>
+                    <li><a href="hydration-calculator.html">Hydration</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container page-header">
+            <h1 class="page-title">Race Time Predictor</h1>
+            <p class="page-subtitle">Estimate your finish time and target pace for an upcoming race based on a recent performance.</p>
+        </section>
+
+        <section class="container">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <form id="predictor-form" class="calculator-form">
+                    <h3 class="mb-3">1. Your Recent Result</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="known-distance">Distance</label>
+                            <select id="known-distance" class="form-control" required>
+                                <option value="1.60934">1 Mile</option>
+                                <option value="5" selected>5K</option>
+                                <option value="10">10K</option>
+                                <option value="21.0975">Half Marathon</option>
+                                <option value="42.195">Marathon</option>
+                                <option value="custom">Custom (km)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-known-wrapper" style="display: none;">
+                            <label class="form-label" for="custom-known">Custom Dist (km)</label>
+                            <input type="number" id="custom-known" class="form-control" step="0.01" min="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-label">Time</div>
+                    <div class="form-row mb-4">
+                        <div class="form-group mb-0">
+                            <input type="number" id="known-hrs" class="form-control" placeholder="Hrs" min="0" value="0">
+                        </div>
+                        <div class="form-group mb-0">
+                            <input type="number" id="known-mins" class="form-control" placeholder="Mins" min="0" max="59" value="25" required>
+                        </div>
+                        <div class="form-group mb-0">
+                            <input type="number" id="known-secs" class="form-control" placeholder="Secs" min="0" max="59" value="0" required>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-3">2. Target Race</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="target-distance">Distance</label>
+                            <select id="target-distance" class="form-control" required>
+                                <option value="1.60934">1 Mile</option>
+                                <option value="5">5K</option>
+                                <option value="10" selected>10K</option>
+                                <option value="21.0975">Half Marathon</option>
+                                <option value="42.195">Marathon</option>
+                                <option value="custom">Custom (km)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-target-wrapper" style="display: none;">
+                            <label class="form-label" for="custom-target">Custom Dist (km)</label>
+                            <input type="number" id="custom-target" class="form-control" step="0.01" min="0.1">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Predict Time</button>
+                </form>
+
+                <div id="result-container" class="calculator-result">
+                    <div class="result-label">Predicted Finish Time</div>
+                    <div id="predicted-time" class="result-value">--:--:--</div>
+                    
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <div id="pace-mile" class="result-box-value">--:--</div>
+                            <div class="result-box-label">Avg Pace per Mile</div>
+                        </div>
+                        <div class="result-box">
+                            <div id="pace-km" class="result-box-value">--:--</div>
+                            <div class="result-box-label">Avg Pace per Km</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>How the Race Time Predictor Works</h2>
+            <p>Our race predictor uses the widely accepted <strong>Peter Riegel formula</strong>, developed in 1977. The mathematical formula is:</p>
+            <p class="text-center"><code>T2 = T1 × (D2 / D1)^1.06</code></p>
+            <p>Where:</p>
+            <ul>
+                <li><strong>T1</strong> is your known time (recent race)</li>
+                <li><strong>D1</strong> is the distance of your known race</li>
+                <li><strong>D2</strong> is the distance you want to predict</li>
+                <li><strong>T2</strong> is your predicted time</li>
+            </ul>
+            <p>This formula accurately captures the physiological reality that as race distance increases, the pace a runner can sustain naturally decreases.</p>
+
+            <h3>When is the Prediction Most Reliable?</h3>
+            <p>The prediction is most accurate when the target distance is relatively close to your known distance. For instance, predicting a 10K time from a recent 5K is generally highly accurate. However, predicting a Marathon time based solely on a 1 Mile or 5K result may yield overly optimistic estimates.</p>
+            <p>This happens because shorter races rely heavily on anaerobic threshold and VO2 max, while longer races (like the marathon) demand high aerobic endurance, muscular resilience, and efficient fueling strategies.</p>
+
+            <h3>Important Limitations</h3>
+            <p>Keep in mind that these results are <em>estimates</em>. A prediction assumes that you have done the necessary, specific training for the target distance. If you use a 5K time to predict a marathon, the calculator assumes you have completed a full marathon training block with adequate long runs. It does not account for weather conditions, course elevation, or cumulative fatigue.</p>
+            
+            <p class="mt-4"><a href="pace-calculator.html">Need to calculate splits instead? Try our Pace Calculator &rarr;</a></p>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>What distance should I use as my baseline?</h3>
+                    <p>For the best results, use a recent, all-out race effort. If you are training for a half marathon, a recent 10K race will give you a much better prediction than a 1-mile time trial.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why is my predicted marathon time so fast?</h3>
+                    <p>The Riegel formula assumes optimal training for the distance. If you plug in a very fast 5K but haven't run further than 10 miles in training, you will likely not hit the marathon prediction. The formula calculates what you are physiologically capable of <em>if properly trained</em> for that specific distance.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I use this for cycling or swimming?</h3>
+                    <p>The exponent (1.06) in the formula was specifically derived from running world records and elite performances. While similar formulas exist for other endurance sports, they typically use different exponents. This calculator is tuned specifically for running.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does terrain or weather affect this?</h3>
+                    <p>Yes. The prediction assumes that both races are run on similar terrain and in similar weather conditions. If your baseline was a flat, cool 5K, and your target race is a hilly, hot half marathon, you should adjust your expectations and add time accordingly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="race-time-predictor.html">Race Time Predictor</a></li>
+                        <li><a href="pace-calculator.html">Pace Calculator</a></li>
+                        <li><a href="heart-rate-zones-calculator.html">Heart Rate Zones</a></li>
+                        <li><a href="hydration-calculator.html">Hydration Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>EnduranceCalc</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnduranceCalc. For educational and informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('predictor-form');
+            const knownDistSelect = document.getElementById('known-distance');
+            const targetDistSelect = document.getElementById('target-distance');
+            const customKnownWrapper = document.getElementById('custom-known-wrapper');
+            const customTargetWrapper = document.getElementById('custom-target-wrapper');
+
+            // Handle custom distance fields visibility
+            knownDistSelect.addEventListener('change', (e) => {
+                customKnownWrapper.style.display = e.target.value === 'custom' ? 'block' : 'none';
+                if(e.target.value === 'custom') document.getElementById('custom-known').required = true;
+                else document.getElementById('custom-known').required = false;
+            });
+
+            targetDistSelect.addEventListener('change', (e) => {
+                customTargetWrapper.style.display = e.target.value === 'custom' ? 'block' : 'none';
+                if(e.target.value === 'custom') document.getElementById('custom-target').required = true;
+                else document.getElementById('custom-target').required = false;
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Get distances in km
+                let d1 = knownDistSelect.value === 'custom' 
+                    ? parseFloat(document.getElementById('custom-known').value) 
+                    : parseFloat(knownDistSelect.value);
+                
+                let d2 = targetDistSelect.value === 'custom' 
+                    ? parseFloat(document.getElementById('custom-target').value) 
+                    : parseFloat(targetDistSelect.value);
+
+                if (!d1 || !d2 || d1 <= 0 || d2 <= 0) return alert('Please enter valid distances.');
+
+                // Get time in seconds
+                const hrs = parseInt(document.getElementById('known-hrs').value) || 0;
+                const mins = parseInt(document.getElementById('known-mins').value) || 0;
+                const secs = parseInt(document.getElementById('known-secs').value) || 0;
+                const t1 = (hrs * 3600) + (mins * 60) + secs;
+
+                if (t1 <= 0) return alert('Please enter a valid time.');
+
+                // Riegel Formula: T2 = T1 * (D2/D1)^1.06
+                const t2 = t1 * Math.pow((d2 / d1), 1.06);
+
+                // Display result
+                const resultContainer = document.getElementById('result-container');
+                const predictedTimeEl = document.getElementById('predicted-time');
+                const paceMileEl = document.getElementById('pace-mile');
+                const paceKmEl = document.getElementById('pace-km');
+
+                predictedTimeEl.textContent = formatTime(t2);
+
+                // Calculate paces
+                const d2Miles = d2 / 1.60934;
+                const pacePerKm = t2 / d2;
+                const pacePerMile = t2 / d2Miles;
+
+                paceKmEl.textContent = formatTime(pacePerKm) + ' /km';
+                paceMileEl.textContent = formatTime(pacePerMile) + ' /mi';
+
+                resultContainer.classList.add('active');
+                
+                // Scroll to result smoothly
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>

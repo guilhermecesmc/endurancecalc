@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydration & Sweat Rate Calculator | EnduranceCalc</title>
+    <meta name="description" content="Estimate your sweat rate and hydration needs for endurance training. Calculate fluid loss based on pre- and post-workout body weight.">
+    <link rel="canonical" href="https://endurancecalc.com/hydration-calculator.html">
+    
+    <meta property="og:title" content="Hydration & Sweat Rate Calculator | EnduranceCalc">
+    <meta property="og:description" content="Estimate your sweat rate and hydration needs for endurance training based on weight loss.">
+    <meta property="og:url" content="https://endurancecalc.com/hydration-calculator.html">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hydration Calculator",
+      "url": "https://endurancecalc.com/hydration-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "description": "Calculate sweat rate and hydration needs based on pre-workout and post-workout body weight."
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                EnduranceCalc
+            </a>
+            
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="race-time-predictor.html">Race Predictor</a></li>
+                    <li><a href="pace-calculator.html">Pace</a></li>
+                    <li><a href="heart-rate-zones-calculator.html">HR Zones</a></li>
+                    <li><a href="hydration-calculator.html">Hydration</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container page-header">
+            <h1 class="page-title">Hydration & Sweat Rate Calculator</h1>
+            <p class="page-subtitle">Determine your estimated sweat rate to plan a better fluid replacement strategy for long runs and races.</p>
+        </section>
+
+        <section class="container">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+                    <select id="unit-toggle" class="form-control" style="width: auto; padding: 0.5rem;">
+                        <option value="imperial" selected>Imperial (lbs / oz)</option>
+                        <option value="metric">Metric (kg / ml)</option>
+                    </select>
+                </div>
+
+                <form id="hydration-form" class="calculator-form">
+                    <h3 class="mb-3">Workout Data</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="duration">Duration of Session (minutes)</label>
+                            <input type="number" id="duration" class="form-control" min="10" required placeholder="e.g. 60">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fluid-consumed">Fluid Consumed During (<span class="fluid-unit">oz</span>)</label>
+                            <input type="number" id="fluid-consumed" class="form-control" min="0" value="0" required>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-3 mt-2">Body Weight</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="weight-pre">Pre-workout Weight (<span class="weight-unit">lbs</span>)</label>
+                            <input type="number" id="weight-pre" class="form-control" step="0.1" min="50" required placeholder="e.g. 150.0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="weight-post">Post-workout Weight (<span class="weight-unit">lbs</span>)</label>
+                            <input type="number" id="weight-post" class="form-control" step="0.1" min="50" required placeholder="e.g. 148.5">
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Weigh yourself without sweaty clothes for accuracy.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Calculate Sweat Rate</button>
+                </form>
+
+                <div id="result-container" class="calculator-result">
+                    <div class="result-label">Estimated Sweat Rate</div>
+                    <div id="sweat-rate-val" class="result-value">--</div>
+                    
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <div id="fluid-loss-val" class="result-box-value">--</div>
+                            <div class="result-box-label">Total Fluid Lost</div>
+                        </div>
+                        <div class="result-box" style="background-color: var(--accent-color); color: white; border: none;">
+                            <div id="suggested-val" class="result-box-value" style="color: white;">--</div>
+                            <div class="result-box-label" style="color: rgba(255,255,255,0.8);">Suggested Intake per Hour</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Why Calculate Your Sweat Rate?</h2>
+            <p>Every runner sweats at a different rate, and this rate changes drastically depending on temperature, humidity, and intensity. Relying on generic advice like "drink 8 ounces every 20 minutes" might leave one runner dangerously dehydrated and another suffering from hyponatremia (over-hydration).</p>
+            <p>By conducting a simple sweat test—weighing yourself before and after a run—you can accurately estimate how much fluid your body is losing and plan your hydration strategy for a marathon or ultramarathon.</p>
+
+            <h3>How to Conduct a Proper Sweat Test</h3>
+            <ol>
+                <li>Weigh yourself completely naked right before you run. Record the weight.</li>
+                <li>Go for a run at your target race pace or normal training pace for exactly 1 hour (if possible).</li>
+                <li>Keep track of exactly how much fluid you drink during the run.</li>
+                <li>After the run, towel off all sweat and weigh yourself completely naked again.</li>
+                <li>Enter the data into the calculator above.</li>
+            </ol>
+
+            <h3>Interpreting the Results</h3>
+            <p>Your goal during a race is <strong>not</strong> to replace 100% of the fluid you lose. Trying to do so often leads to gastrointestinal distress. Instead, most sports science guidelines suggest aiming to replace <strong>60% to 80%</strong> of your total sweat loss to prevent severe dehydration (losing >2% of your body weight) while avoiding an upset stomach.</p>
+            
+            <div class="ad-slot mt-5" style="border-color: var(--accent-light); background-color: transparent;">
+                <p style="margin: 0; color: var(--text-muted);"><strong>Disclaimer:</strong> This tool provides practical estimates for healthy athletes. It does not replace medical advice. If you experience dizziness, extreme fatigue, or confusion during a run, stop and seek medical attention.</p>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>What if I urinate during the test?</h3>
+                    <p>If you use the restroom during your sweat test, the results will be skewed, as that weight loss will be counted as sweat. Try to conduct the test during a run where you do not need to stop.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Should I test in different weather?</h3>
+                    <p>Yes. Your sweat rate at 50°F (10°C) will be vastly different than your sweat rate at 85°F (29°C). Ideally, perform a sweat test in conditions similar to your upcoming race.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does this account for electrolytes?</h3>
+                    <p>No. This calculator estimates fluid volume loss only. It does not tell you the sodium concentration of your sweat ("salty sweaters"). You will still need to plan an electrolyte replacement strategy alongside your fluid replacement.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="race-time-predictor.html">Race Time Predictor</a></li>
+                        <li><a href="pace-calculator.html">Pace Calculator</a></li>
+                        <li><a href="heart-rate-zones-calculator.html">Heart Rate Zones</a></li>
+                        <li><a href="hydration-calculator.html">Hydration Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>EnduranceCalc</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnduranceCalc. For educational and informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('hydration-form');
+            const unitToggle = document.getElementById('unit-toggle');
+            
+            let isImperial = true;
+
+            unitToggle.addEventListener('change', (e) => {
+                isImperial = e.target.value === 'imperial';
+                
+                document.querySelectorAll('.weight-unit').forEach(el => {
+                    el.textContent = isImperial ? 'lbs' : 'kg';
+                });
+                
+                document.querySelectorAll('.fluid-unit').forEach(el => {
+                    el.textContent = isImperial ? 'oz' : 'ml';
+                });
+
+                // Clear inputs on unit change to avoid confusion
+                document.getElementById('weight-pre').value = '';
+                document.getElementById('weight-post').value = '';
+                document.getElementById('fluid-consumed').value = '0';
+                
+                document.getElementById('result-container').classList.remove('active');
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const durationMins = parseFloat(document.getElementById('duration').value);
+                const weightPre = parseFloat(document.getElementById('weight-pre').value);
+                const weightPost = parseFloat(document.getElementById('weight-post').value);
+                const fluidIn = parseFloat(document.getElementById('fluid-consumed').value) || 0;
+
+                if (weightPost > weightPre + (fluidIn > 0 ? 5 : 0)) {
+                    return alert('Post-workout weight is unusually high. Please verify your inputs.');
+                }
+
+                // Calculations
+                let weightLoss = weightPre - weightPost;
+                
+                // Convert weight loss to fluid equivalents
+                // Imperial: 1 lb weight loss ~= 16 oz fluid
+                // Metric: 1 kg weight loss ~= 1000 ml fluid
+                let weightLossFluidEq = isImperial ? (weightLoss * 16) : (weightLoss * 1000);
+                
+                // Total sweat loss = weight loss equivalent + fluid consumed during
+                let totalSweatLoss = weightLossFluidEq + fluidIn;
+                
+                // Sweat rate per hour
+                let hours = durationMins / 60;
+                let sweatRatePerHour = totalSweatLoss / hours;
+
+                // Output formatting
+                const fluidUnitStr = isImperial ? 'oz' : 'ml';
+                
+                const sweatRateValEl = document.getElementById('sweat-rate-val');
+                const fluidLossValEl = document.getElementById('fluid-loss-val');
+                const suggestedValEl = document.getElementById('suggested-val');
+
+                sweatRateValEl.textContent = `${sweatRatePerHour.toFixed(1)} ${fluidUnitStr} / hr`;
+                fluidLossValEl.textContent = `${totalSweatLoss.toFixed(1)} ${fluidUnitStr}`;
+                
+                // Suggestion: Replace 60-80% of losses
+                const sugMin = sweatRatePerHour * 0.60;
+                const sugMax = sweatRatePerHour * 0.80;
+                suggestedValEl.textContent = `${sugMin.toFixed(0)} - ${sugMax.toFixed(0)} ${fluidUnitStr}`;
+
+                const resultContainer = document.getElementById('result-container');
+                resultContainer.classList.add('active');
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>

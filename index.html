@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnduranceCalc | Free Endurance Calculators for Runners</title>
+    <meta name="description" content="Free endurance calculators for runners who want better pacing, smarter training, and clearer race predictions. Tools built for speed and utility.">
+    <link rel="canonical" href="https://endurancecalc.com/">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="EnduranceCalc | Free Endurance Calculators for Runners">
+    <meta property="og:description" content="Free endurance calculators for runners who want better pacing, smarter training, and clearer race predictions.">
+    <meta property="og:url" content="https://endurancecalc.com/">
+    <meta property="og:type" content="website">
+    
+    <!-- CSS & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+    
+    <!-- Google Search Console verification tag placeholder -->
+    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EnduranceCalc",
+      "url": "https://endurancecalc.com/",
+      "description": "Free endurance calculators for runners and hybrid athletes."
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                EnduranceCalc
+            </a>
+            
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="race-time-predictor.html">Race Predictor</a></li>
+                    <li><a href="pace-calculator.html">Pace</a></li>
+                    <li><a href="heart-rate-zones-calculator.html">HR Zones</a></li>
+                    <li><a href="hydration-calculator.html">Hydration</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <!-- Icon injected by JS -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container page-header">
+            <h1 class="page-title">Run Smarter. Predict Better.</h1>
+            <p class="page-subtitle">Free endurance calculators for runners who want accurate pacing, smarter training zones, and clearer race predictions. No signup required, just instant results.</p>
+            <div class="mt-4">
+                <a href="race-time-predictor.html" class="btn btn-primary">Try the Race Time Predictor</a>
+            </div>
+        </section>
+
+        <!-- Ad Slot Placeholder -->
+        <!-- <div class="container"><div class="ad-slot">Advertisement</div></div> -->
+
+        <section class="container mt-8">
+            <h2 class="section-title">Our Calculators</h2>
+            <div class="tools-grid">
+                <div class="card tool-card">
+                    <div class="tool-card-content">
+                        <h3 class="tool-card-title">Race Time Predictor</h3>
+                        <p class="tool-card-desc">Estimate your finish time for any distance based on a recent race result using the proven Riegel formula.</p>
+                    </div>
+                    <a href="race-time-predictor.html" class="btn btn-secondary btn-block">Calculate Time</a>
+                </div>
+                
+                <div class="card tool-card">
+                    <div class="tool-card-content">
+                        <h3 class="tool-card-title">Pace Calculator</h3>
+                        <p class="tool-card-desc">Quickly find out what pace you need to hit your target time, or calculate distance based on time and pace.</p>
+                    </div>
+                    <a href="pace-calculator.html" class="btn btn-secondary btn-block">Calculate Pace</a>
+                </div>
+
+                <div class="card tool-card">
+                    <div class="tool-card-content">
+                        <h3 class="tool-card-title">Heart Rate Zones</h3>
+                        <p class="tool-card-desc">Find your personalized training zones using the Karvonen formula to optimize your easy runs and workouts.</p>
+                    </div>
+                    <a href="heart-rate-zones-calculator.html" class="btn btn-secondary btn-block">Calculate Zones</a>
+                </div>
+
+                <div class="card tool-card">
+                    <div class="tool-card-content">
+                        <h3 class="tool-card-title">Hydration Estimator</h3>
+                        <p class="tool-card-desc">Estimate your sweat rate to plan a better hydration strategy for your long runs and hot weather training.</p>
+                    </div>
+                    <a href="hydration-calculator.html" class="btn btn-secondary btn-block">Estimate Needs</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Why EnduranceCalc?</h2>
+            <p>EnduranceCalc was built to be a fast, reliable, and straightforward utility for runners and hybrid athletes. When you are planning a training block or analyzing a recent race, you don't want to navigate through pop-ups, clunky interfaces, or paywalls. You just want the numbers.</p>
+            <p>Our tools are designed to be mobile-friendly and lightning-fast, so you can check your marathon pace on your phone right before a run.</p>
+            
+            <h3>Using Calculators Responsibly</h3>
+            <p>While formulas like Riegel's race prediction and Karvonen's heart rate zones are established tools in endurance sports, they are estimates, not guarantees. A 5K time predicting your marathon finish assumes you have put in the specific aerobic volume required for a marathon. Always listen to your body, account for weather conditions, and adjust your training as needed.</p>
+        </section>
+
+        <section class="container mt-8 prose">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Are these calculators free?</h3>
+                    <p>Yes, completely free. There are no accounts, no subscriptions, and no hidden data collection.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How accurate is the race predictor?</h3>
+                    <p>The predictor uses the Riegel formula, which is highly accurate for distances close to your input race. Predicting a marathon from a 5K is less reliable than predicting it from a half marathon, because the limiting factors change as distance increases.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I use metric and imperial units?</h3>
+                    <p>Yes, all our calculators allow you to seamlessly switch between miles and kilometers, or pounds and kilograms.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="race-time-predictor.html">Race Time Predictor</a></li>
+                        <li><a href="pace-calculator.html">Pace Calculator</a></li>
+                        <li><a href="heart-rate-zones-calculator.html">Heart Rate Zones</a></li>
+                        <li><a href="hydration-calculator.html">Hydration Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>EnduranceCalc</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnduranceCalc. For educational and informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>
